@@ -54,6 +54,7 @@ export const newTable = (params: NewTableParams): Table => {
     lastGame: null,
     game: newGame(null, [hostGamePlayer], {
       turnTimeout: params.turnTimeout,
+      gameType,
     }),
     turnTimeout: params.turnTimeout,
     players: [
@@ -234,7 +235,7 @@ export const resetSession = (table: Table): Table => {
         chipCount: 0,
         ...(isPoker ? { stack: defaultBuyIn, buyIn: defaultBuyIn } : {}),
       })),
-      { turnTimeout: table.turnTimeout },
+      { turnTimeout: table.turnTimeout, gameType: table.gameType },
     ),
     lastGame: null,
     players: table.game.players.map((item) => ({

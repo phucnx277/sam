@@ -63,9 +63,10 @@ const ChipDeductionLevel: Record<
 export const newGame = (
   lastGame: Game | null,
   players: GamePlayer[],
-  config: { turnTimeout: number },
+  config: { turnTimeout: number; gameType?: GameType },
 ): Game => {
   const currentPlayerId = lastGame?.winnerId || null;
+  const isPoker = (config.gameType || "sam") === "poker";
 
   return {
     id: generateId("game"),
@@ -78,7 +79,7 @@ export const newGame = (
       stack: player.stack,
       buyIn: player.buyIn,
       isReady:
-        player.stack !== undefined && player.stack <= 0
+        isPoker && player.stack !== undefined && player.stack <= 0
           ? false
           : player.id === currentPlayerId,
       cards: [],
@@ -315,6 +316,7 @@ export const ActionDef: Record<
         lastGame: { ...playingTable.game, chat: [] },
         game: newGame(playingTable.game, playingTable.game.players, {
           turnTimeout: playingTable.turnTimeout,
+          gameType: playingTable.gameType,
         }),
       };
     },
